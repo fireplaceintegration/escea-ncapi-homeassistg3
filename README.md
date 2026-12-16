@@ -40,11 +40,7 @@ everything on the fire side is working. If not, see Troubleshooting at the botto
 2. Copy the folder **`custom_components\escea_ncapi`** into `C:\homeassistant\custom_components\`
    (create the `custom_components` folder first if it does not exist).
    You should end up with `C:\homeassistant\custom_components\escea_ncapi\manifest.json`.
-3. Restart Home Assistant. In PowerShell:
-
-       docker restart homeassistant
-
-   Wait about a minute, then refresh the browser page.
+3. Restart Home Assistant.Wait about a minute, then refresh the browser page.
 4. In Home Assistant: **Settings -> Devices & services -> + Add integration**,
    search for **Escea**, pick **Escea Fireplace (NCAPI, Gen 3)**.
    (If it doesn't appear, press Ctrl+F5 to refresh the page, and check step 2's folder path.)
@@ -73,7 +69,7 @@ Thermostat** and choose the fire.
   (every 15 seconds) and retries; brief gaps are normal.
 * **The fire's IP changed** - Settings -> Devices & services -> Escea -> three dots -> **Reconfigure**.
 * **Smartheat app remote control** - once finished, use **Forget Fire** in the Smartheat app on
-  the phone you used for setup, as Escea's guide advises.
+  the phone you used for setup.
 * **Looking at logs** - Settings -> System -> Logs. For more detail, add to
   `C:\homeassistant\configuration.yaml`:
 
