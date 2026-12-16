@@ -1,0 +1,54 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add an Escea fire",
+        "description": "Enter the IP address of the fire. Make sure NCAPI is switched on in the Smartheat app and that the fire has a fixed (reserved) IP address in your router.",
+        "data": { "host": "IP address" }
+      },
+      "reconfigure": {
+        "title": "Change the fire's IP address",
+        "data": { "host": "IP address" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the fire. Check the IP address, that the fire is on WiFi (2.4 GHz) and that Escea NCAPI Settings is switched ON in the Smartheat app.",
+      "invalid_response": "The device answered, but it does not look like an Escea fire."
+    },
+    "abort": {
+      "already_configured": "This fire is already set up.",
+      "wrong_device": "That address belongs to a different fire.",
+      "reconfigure_successful": "The IP address was updated."
+    }
+  },
+  "entity": {
+    "climate": { "fire": { "name": "Fire" } },
+    "switch": {
+      "fan_boost": { "name": "Fan boost" },
+      "flame_effect": { "name": "Flame effect" }
+    },
+    "sensor": {
+      "fire_state": {
+        "name": "Fire state",
+        "state": {
+          "off": "Off",
+          "starting": "Starting",
+          "retrying": "Retrying",
+          "igniting": "Igniting",
+          "heating": "Heating",
+          "burn_off": "Burn off",
+          "cool_down": "Cool down",
+          "gas_adjust": "Gas adjust",
+          "pilot_only": "Pilot only",
+          "shutting_down": "Shutting down",
+          "error": "Error"
+        }
+      },
+      "room_temperature": { "name": "Room temperature" }
+    },
+    "binary_sensor": {
+      "remote_present": { "name": "Remote connected" },
+      "errors": { "name": "Errors stored" }
+    }
+  }
+}

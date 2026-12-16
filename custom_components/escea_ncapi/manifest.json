@@ -1,0 +1,12 @@
+{
+  "domain": "escea_ncapi",
+  "name": "Escea Fireplace (NCAPI, Gen 3)",
+  "version": "0.1.0",
+  "config_flow": true,
+  "iot_class": "local_polling",
+  "integration_type": "device",
+  "documentation": "https://github.com/example/ha-escea-ncapi",
+  "issue_tracker": "https://github.com/example/ha-escea-ncapi/issues",
+  "codeowners": [],
+  "requirements": []
+}
