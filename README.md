@@ -11,8 +11,6 @@ what it is and only shows the controls that fire supports:
 | "Fire state" sensor (starting, igniting, heating, ...) | yes | yes |
 | Diagnostics: "Remote connected", "Errors stored" | yes | yes |
 
-This guide assumes **Windows and no Home Assistant experience**. Take it step by step.
-
 ---
 
 ## Part 1 - Get the fire ready (5 minutes, using your phone)
@@ -29,36 +27,14 @@ This guide assumes **Windows and no Home Assistant experience**. Take it step by
 ### Quick check that the fire answers
 On your Windows PC (same network), open a web browser and go to:
 
-    http://YOUR-FIRE-IP/
+    http://FIRE-IP/
 
 You should see a block of text starting with `{"protocol_version": ...`. If you do,
 everything on the fire side is working. If not, see Troubleshooting at the bottom.
 
 ---
 
-## Part 2 - Install Home Assistant on Windows (using Docker Desktop)
-
-Home Assistant is the program that will talk to your fire. The simplest way to run it
-on a Windows PC is inside Docker Desktop.
-
-1. Download and install **Docker Desktop for Windows**: https://www.docker.com/products/docker-desktop/
-   Accept the defaults (it may ask you to restart and to enable WSL 2 - say yes).
-2. Start Docker Desktop and wait until it says it is running.
-3. Make a folder for Home Assistant's data, for example `C:\homeassistant`.
-4. Open **PowerShell** (Start menu -> type "PowerShell") and paste this (one line):
-
-       docker run -d --name homeassistant --restart unless-stopped -p 8123:8123 -v C:\homeassistant:/config ghcr.io/home-assistant/home-assistant:stable
-
-   The first run downloads about 1 GB, so give it a few minutes.
-5. In your browser go to **http://localhost:8123**. The first start can take a couple
-   of minutes. You will be asked to create a user - choose any name and password.
-   Click through the remaining screens (location, units, etc.).
-
-That's Home Assistant running. The PC must stay on for it to control the fire.
-
----
-
-## Part 3 - Install this integration
+## Part 2 - Install this integration
 
 1. Unzip the download. Inside is a folder `custom_components`.
 2. Copy the folder **`custom_components\escea_ncapi`** into `C:\homeassistant\custom_components\`
@@ -81,20 +57,6 @@ Thermostat** and choose the fire.
 
 > Gas fires: if you turn **Flame effect** on while **Fan boost** is on (or the reverse),
 > the fire switches the other one off. That is how the fire itself behaves.
-
----
-
-## Part 4 - Try it without the real fire (optional)
-
-If you want to experiment safely, `tools\fake_fire.py` pretends to be a fire.
-You need Python 3 (https://www.python.org/downloads/ - tick "Add to PATH") and then in PowerShell:
-
-    pip install aiohttp
-    python tools\fake_fire.py --type gas --port 8080
-
-Add the integration with the host `host.docker.internal:8080` (Docker Desktop's name for your PC).
-Run a second copy with `--type electric --port 8081 --serial 222222` to see the electric version
-(it has no fan boost / flame effect switches).
 
 ---
 
