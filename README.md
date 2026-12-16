@@ -43,25 +43,28 @@ Troubleshooting
 "Could not reach the fire" - check: the IP is right; the PC and fire are on the same
 home network; NCAPI is switched ON in Smartheat; the fire is on 2.4 GHz WiFi.
 Test `http://FIRE-IP/` in a browser first.
+
 Fire won't turn on, but the app says "Remote connected: off" - the fire only starts when
 it has recently heard from its remote (it checks in about every 30 seconds). Check the
 remote's batteries and that it is in range.
+
 Room temperature shows "unknown" - same cause; it appears once the remote has reported in.
 Entities show "unavailable" now and then - the fire may be busy. The integration polls gently
 (every 15 seconds) and retries; brief gaps are normal.
+
 The fire's IP changed - Settings -> Devices & services -> Escea -> three dots -> Reconfigure.
 Smartheat app remote control - once finished, use Forget Fire in the Smartheat app on
 the phone you used for setup, as Escea's guide advises.
+
 Looking at logs - Settings -> System -> Logs. For more detail, add to
 `C:\\\\homeassistant\\\\configuration.yaml`:
-logger:
+\logger:
 default: warning
 logs:
 custom_components.escea_ncapi: debug
 
 then `docker restart homeassistant`.
 Notes for developers
-Protocol: Escea document 640051_0 (NCAPI). GET `/` = state JSON, POST `/?on=true\\\&...` = commands,
-temperatures in deci-Celsius.
+Protocol: Escea document 640051_0 (NCAPI). GET `/` = state JSON, POST `/?on=true\\\&...` = commands, temperatures in deci-Celsius.
 The client serialises requests, keeps 0.5 s between them and retries on HTTP 408.
 Tests: `pip install pytest-homeassistant-custom-component` then `pytest` (runs against `tools/fake\\\_fire.py`).
